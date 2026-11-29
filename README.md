@@ -1,10 +1,13 @@
 # LWSPE — Lightweight Stream Processing Engine (research prototype)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24644412.svg)](https://doi.org/10.5281/zenodo.24644412)
+
 > Version `0.1.0-research-prototype` · Java 17 · **zero runtime dependencies** · MIT licence
 > **Not production-ready.** This is the implementation artifact of the manuscript
 > *"A Lightweight Single-Process Stream Processing Engine with Coordinated Adaptive Backpressure, Elastic Execution, and Priority-Aware Scheduling for Edge IoT Workloads"* (A. Rawat, M. M. Shukla, R. Singh, R. S. Suryavanshi, B. K. Chaurasia).
 > The exact version used in the manuscript is the tag
-> [`v0.1.0-research-prototype`](https://github.com/AnandRawat138/lightweight-stream/tree/v0.1.0-research-prototype).
+> [`v0.1.0-research-prototype`](https://github.com/AnandRawat138/lightweight-stream/tree/v0.1.0-research-prototype), archived on Zenodo as
+> [doi:10.5281/zenodo.24644412](https://doi.org/10.5281/zenodo.24644412).
 
 LWSPE is a single-process, in-memory, event-driven stream processing engine for edge and
 resource-constrained environments. It combines a fused operator pipeline and a
@@ -232,5 +235,19 @@ publication):
   author = {Rawat, Anand and Shukla, Man Mohan and Singh, Raghvendra and Suryavanshi, Raghuraj Singh and Chaurasia, Brijesh Kumar},
   year   = {2026},
   note   = {Manuscript. Software: https://github.com/AnandRawat138/lightweight-stream, version 0.1.0-research-prototype}
+}
+```
+
+To cite the software itself:
+
+```bibtex
+@software{rawat_lwspe_software,
+  author    = {Rawat, Anand},
+  title     = {{AnandRawat138/lightweight-stream: v0.1.0}},
+  version   = {0.1.0-research-prototype},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.24644412},
+  url       = {https://doi.org/10.5281/zenodo.24644412}
 }
 ```

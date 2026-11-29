@@ -1,9 +1,10 @@
 # LWSPE — Lightweight Stream Processing Engine (research prototype)
 
 > Version `0.1.0-research-prototype` · Java 17 · **zero runtime dependencies** · MIT licence
-> **Not production-ready.** This is the implementation artifact of the paper *"Design and
-> Implementation of a Lightweight Stream Processing Engine in Java for Real-Time
-> Applications"* (Rawat, Chaurasia, Singh).
+> **Not production-ready.** This is the implementation artifact of the manuscript
+> *"A Lightweight Single-Process Stream Processing Engine with Coordinated Adaptive Backpressure, Elastic Execution, and Priority-Aware Scheduling for Edge IoT Workloads"* (A. Rawat, M. M. Shukla, R. Singh, R. S. Suryavanshi, B. K. Chaurasia).
+> The exact version used in the manuscript is the tag
+> [`v0.1.0-research-prototype`](https://github.com/AnandRawat138/lightweight-stream/tree/v0.1.0-research-prototype).
 
 LWSPE is a single-process, in-memory, event-driven stream processing engine for edge and
 resource-constrained environments. It combines a fused operator pipeline and a
@@ -25,6 +26,23 @@ predictable behaviour under overload. The hypothesis tested here:
 > event processing for edge and resource-constrained workloads when adaptive execution,
 > adaptive backpressure, modular operators, and state-aware processing are integrated into
 > one architecture.*
+
+## Key results (from [docs/RESULTS.md](docs/RESULTS.md))
+
+Measured on one laptop (AMD Ryzen 9 5900HX, 8 cores / 16 threads, Windows 11, OpenJDK 17);
+10 s runs, 3 repetitions. Presets A–G are defined in [BENCHMARKING.md](BENCHMARKING.md).
+
+| Question | Result |
+|---|---|
+| Parallel scalability, CPU-bound pipeline | 15.31× speed-up on 16 hardware threads (efficiency 0.96) |
+| Parallel scalability, overhead-bound pipeline | peaks at 4 threads (7.27 M events/s); the shared queue and producers become the bottleneck |
+| Tail latency below saturation (90 % of capacity) | P99 0.20 ms with a fixed pool, 0.33 ms with the complete design (G) |
+| Tail latency under sustained overload | P99 81–102 ms for G versus 1.6–6.6 s for the multi-threaded baselines |
+| Critical events under overload | P99 ≈ 1.3 ms with priority scheduling versus ≈ 490 ms with FIFO |
+| Cost of the overload control | shed low-priority events and 2–11 % lower throughput |
+| Apache Flink 1.20, same machine | 7–20× higher LWSPE throughput for lightweight operators; with backpressure disabled and unthrottled input, LWSPE has *higher* latency (P99 477 ms vs 36 ms) |
+
+Unfavourable results are reported alongside favourable ones in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 ## Architecture (summary — details in [ARCHITECTURE.md](ARCHITECTURE.md))
 
@@ -115,7 +133,8 @@ scripts/run_all.sh          # everything + plots (≈1.5 h)   | Windows: scripts
 scripts/run_validation.sh   # reduced version (≈30 min)     | Windows: scripts\run_validation.ps1
 python scripts/plot_results.py         # figures/*.pdf|png|csv from results/*.csv
 python scripts/summarize_results.py    # docs/RESULTS.md tables from results/*.csv
-scripts/run_comparison.sh   # Flink 1.20 / Spark 3.5 on the same machine (comparison/README.md)
+scripts/run_comparison.sh   # Flink 1.20 / Spark 3.5 on the same machine (comparison/README.md;
+                            #   Spark was not executed in the reported run)
 ```
 
 Methodology, presets A–G and every CSV column are documented in
@@ -126,10 +145,10 @@ Methodology, presets A–G and every CSV column are documented in
 
 All measured values of the validation run, with their source CSV, are in
 [docs/RESULTS.md](docs/RESULTS.md) (generated from the CSVs, not typed); their interpretation,
-including results that do not favour the proposed engine, is in [docs/FINDINGS.md](docs/FINDINGS.md). Figures:
-`figures/` after running the plot script. **No performance claim in this repository is
-made without a corresponding CSV row.** How the manuscript draft must be revised to match
-the artifact is described in [docs/PAPER_CONSISTENCY.md](docs/PAPER_CONSISTENCY.md).
+including results that do not favour the proposed engine, is in [docs/FINDINGS.md](docs/FINDINGS.md). The raw
+measurements are in `results/*.csv` and the figures (PDF, PNG and the CSV behind each plot)
+in `figures/`; both can be regenerated with the scripts above. **No performance claim in
+this repository is made without a corresponding CSV row.**
 
 ## Example output (IoT demo)
 
@@ -160,7 +179,7 @@ IoTApplication -   example alert: WARNING dev-00105 HUMIDITY value=66.52 [zscore
 ```
 src/main/java/lwspe/
   engine/            Event, EventPriority, Operator, Collector, Sink, Pipeline, StreamProcessor
-  engine/queue/      FIFO and priority queues (shared lock-light base)
+  engine/queue/      FIFO and priority queues (lock-free Michael–Scott queue per priority level)
   engine/backpressure/  disabled / fixed / adaptive controllers, states, stats
   engine/scaling/    WorkerManager, AdaptiveScalingController
   engine/operators/  Filter, Map, Aggregate, Window, Tap, AnomalyDetection, PriorityAssignment
@@ -175,7 +194,9 @@ src/test/java/       unit (*Test) and integration (*IT) tests
 config/              configuration profiles (paper protocol, quick validation, edge device)
 scripts/             run / plot / summarise / download scripts (bash + PowerShell)
 comparison/          Apache Flink and Spark Structured Streaming adapters
-docs/                PAPER_CONSISTENCY.md, RESULTS.md
+docs/                RESULTS.md (all measured values), FINDINGS.md (interpretation)
+results/             raw CSV measurements of the reported run
+figures/             plots and the CSV data behind each plot
 ```
 
 ## Limitations
@@ -195,14 +216,21 @@ docs/                PAPER_CONSISTENCY.md, RESULTS.md
   depend on hardware, OS timer resolution and power management.
 * Synthetic workloads; the public datasets are small and their labels are coarse.
 
+## Repository history
+
+The commits before `63a12e2` contain an earlier, minimal prototype (released under CC0);
+it was replaced by LWSPE, which is released under the MIT licence (see [LICENSE](LICENSE)).
+
 ## Citation
 
+If you use LWSPE, please cite the manuscript (bibliographic details will be updated after
+publication):
+
 ```bibtex
-@article{rawat_lwspe,
-  title   = {Design and Implementation of a Lightweight Stream Processing Engine in Java for Real-Time Applications},
-  author  = {Rawat, Anand and Chaurasia, Brijesh Kumar and Singh, Raghvendra},
-  journal = {TBD},
-  year    = {TBD},
-  note    = {Artifact: https://github.com/AnandRawat138/lightweight-stream, version 0.1.0-research-prototype}
+@misc{rawat_lwspe,
+  title  = {A Lightweight Single-Process Stream Processing Engine with Coordinated Adaptive Backpressure, Elastic Execution, and Priority-Aware Scheduling for Edge IoT Workloads},
+  author = {Rawat, Anand and Shukla, Man Mohan and Singh, Raghvendra and Suryavanshi, Raghuraj Singh and Chaurasia, Brijesh Kumar},
+  year   = {2026},
+  note   = {Manuscript. Software: https://github.com/AnandRawat138/lightweight-stream, version 0.1.0-research-prototype}
 }
 ```

@@ -114,8 +114,7 @@ throughput than B and 283 k shed events.
 Idle heap after GC: 2.6 MB (A) / 3.3 MB (others). Under load the sampled used heap averaged
 107 MB (A) and 156–170 MB (others), peaking at 202 MB and 315 MB; committed heap stayed at the
 512 MB `-Xms` floor. These figures reflect G1's young-generation sizing for the allocation
-rate rather than engine state; they are not a measure of the engine's minimal footprint
-(see PAPER_CONSISTENCY.md §4).
+rate rather than engine state; they are not a measure of the engine's minimal footprint.
 
 ## 9. IoT anomaly detection
 

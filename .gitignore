@@ -1,0 +1,29 @@
+# Build output
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Experiment output: the measurements reported in the paper are tracked on this branch
+
+# Public datasets (downloaded by scripts/download_datasets.*; licensed separately)
+datasets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Logs
+*.log
+hs_err_pid*

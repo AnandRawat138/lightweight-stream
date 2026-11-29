@@ -1,0 +1,7 @@
+benchmark,scenario,run,t_ms,from,to,queue_util,worker_util,reason
+ablation,E_adaptive_scaling,0,101,1,4,0.0965271,0.907184,"demand 3.01 busy workers (rho 0.91, lambda/mu 3.31), queue 9.7%"
+ablation,E_adaptive_scaling,1,101,1,4,0.0930176,0.90445,"demand 2.80 busy workers (rho 0.90, lambda/mu 3.09), queue 9.3%"
+ablation,E_adaptive_scaling,2,108,1,4,0.101013,0.947467,"demand 3.17 busy workers (rho 0.95, lambda/mu 3.34), queue 10.1%"
+ablation,G_full,0,109,1,4,0.102203,0.931085,"demand 2.87 busy workers (rho 0.93, lambda/mu 3.08), queue 10.2%"
+ablation,G_full,1,109,1,4,0.102646,0.906816,"demand 2.88 busy workers (rho 0.91, lambda/mu 3.18), queue 10.3%"
+ablation,G_full,2,109,1,4,0.0984497,0.920393,"demand 2.70 busy workers (rho 0.92, lambda/mu 2.94), queue 9.8%"

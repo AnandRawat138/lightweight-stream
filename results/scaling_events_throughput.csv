@@ -1,0 +1,7 @@
+benchmark,scenario,run,t_ms,from,to,queue_util,worker_util,reason
+throughput,G_full_cost0,0,102,1,4,0.414749,0.875384,"demand 14.80 busy workers (rho 0.88, lambda/mu 16.91), queue 41.5%"
+throughput,G_full_cost0,1,100,1,4,0.750061,0.981033,"demand 24.11 busy workers (rho 0.98, lambda/mu 24.58), queue 75.0%"
+throughput,G_full_cost0,2,99,1,4,0.626633,0.898171,"demand 13.88 busy workers (rho 0.90, lambda/mu 15.46), queue 62.7%"
+throughput,G_full_cost20000,0,84,1,4,0.895935,0.398204,"demand 90.36 busy workers (rho 0.40, lambda/mu 226.93), queue 89.6%"
+throughput,G_full_cost20000,1,87,1,4,0.892868,0.542624,"demand 67.70 busy workers (rho 0.54, lambda/mu 124.77), queue 89.3%"
+throughput,G_full_cost20000,2,97,1,4,0.890625,0.950285,"demand 188.51 busy workers (rho 0.95, lambda/mu 198.37), queue 89.1%"
